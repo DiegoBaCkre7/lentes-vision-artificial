@@ -2,7 +2,7 @@
 
 Prototipo funcional de asistencia diseñado para personas con discapacidad visual, capaz de identificar billetes mexicanos de **$200 MXN** en tiempo real mediante visión artificial y emitir una alerta auditiva por voz.
 
-![Vista general del prototipo](images/foto-lentes-armados.jpg)
+![Vista general del prototipo](Images/foto-lentes-armados.jpg)
 *(Nota: Reemplaza esta ruta con el nombre real de tu foto principal)*
 
 ---
@@ -40,7 +40,7 @@ El proyecto se divide en tres etapas principales de ingeniería:
 
 | Modelado CAD en SolidWorks | Prototipo Físico (PLA) | Detección en Tiempo Real (OpenCV) |
 | :---: | :---: | :---: |
-| ![Render CAD](images/render-solidworks.png) | ![Prototipo PLA](images/prototipo-fisico.jpg) | ![Detección OpenCV](images/captura-deteccion.png) |
+| ![Render CAD](Images/render-solidworks.png) | ![Prototipo PLA](Images/prototipo-fisico.jpg) | ![Detección OpenCV](Images/captura-deteccion.png) |
 
 ---
 
