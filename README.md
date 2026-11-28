@@ -37,7 +37,7 @@ El proyecto se divide en tres etapas principales de ingeniería:
 
 ### 📸 Evidencia y Resultados
 
-| Modelado CAD en SolidWorks | Prototipo Físico (PLA) | Detección en Tiempo Real (OpenCV) |
+| Modelado CAD en SolidWorks | Prototipo Físico (PLA) |
 | :---: | :---: | 
 | ![Render CAD](Imagenes/render-solidworks.jpg) | ![Prototipo PLA](Imagenes/prototipo-fisico.jpg) | 
 
