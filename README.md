@@ -2,8 +2,7 @@
 
 Prototipo funcional de asistencia diseñado para personas con discapacidad visual, capaz de identificar billetes mexicanos de **$200 MXN** en tiempo real mediante visión artificial y emitir una alerta auditiva por voz.
 
-![Vista general del prototipo](Images/foto-lentes-armados.jpg)
-*(Nota: Reemplaza esta ruta con el nombre real de tu foto principal)*
+![Vista general del prototipo](Imagenes/foto-lentes-armados.jpg)
 
 ---
 
