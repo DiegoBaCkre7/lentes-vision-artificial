@@ -1,10 +1,18 @@
 import cv2
 import time
-import winsound
 import threading
 from pynput import mouse
 import os
 import pyttsx3
+import platform
+
+if platform.system() == "Windows":
+    import winsound
+    def pitido():
+        winsound.Beep(1500, 400)
+else:
+    def pitido():
+        print("\a", end="", flush=True)
 
 from obr_entrenado import analizar_billete  
 from detector_orb import verificar_billete  
