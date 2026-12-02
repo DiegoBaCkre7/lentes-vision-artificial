@@ -20,7 +20,7 @@ Al presionar el botón del armazón (que funciona como clic derecho del mouse), 
 
 1. **Clasificación con IA (OpenAI API, `gpt-4.1-mini`):** distingue entre billete de $200, foto de billete, hoja de papel, billete de juguete y otro objeto.
 2. **ORB (OpenCV):** compara los puntos clave de la imagen contra una imagen de referencia del billete (3000 características, filtro de razón de Lowe de 0.75). Con **más de 40 coincidencias** se considera válido.
-3. **Haar Cascade (`cascade.xml`):** confirma la forma rectangular del billete.
+3. **Haar Cascade (`cascade.xml`):** confirma la forma rectangular del billete. Fue entrenado por el equipo con fotografías propias (aprox. 50 imágenes positivas y entre 60-100 negativas) usando Cascade Trainer GUI. El modelo resultante tiene 16 etapas y trabaja con ventanas de 24×24 píxeles.
 
 Tras cada captura, el sistema anuncia por voz el resultado de la clasificación con IA (por ejemplo, *"Imagen de billete falsa"* o *"Billete didáctico"*). Si además pasa las capas 2 y 3, emite un pitido y confirma *"Billete de doscientos detectado"* (síntesis de voz con `pyttsx3`).
 
@@ -54,7 +54,7 @@ Tras cada captura, el sistema anuncia por voz el resultado de la clasificación 
 
 ## 📊 Resultados
 
-- **Primer enfoque (solo Haar Cascade):** requería miles de imágenes positivas y negativas para entrenarse y generaba falsos positivos, detectando objetos del entorno como si fueran billetes.
+- **Primer enfoque (solo Haar Cascade):** un cascade robusto normalmente requiere miles de imágenes de entrenamiento y el equipo solo pudo recolectar unas 50 positivas, por lo que generaba falsos positivos, detectando objetos del entorno como si fueran billetes.
 - **Enfoque final (clasificador IA + ORB + Haar Cascade):** ORB compara contra una imagen de referencia y las capas se validan en cadena, lo que redujo mucho los falsos positivos.
 - **Efectividad en pruebas:** de 10 detecciones, solo 2 o 3 fallaban (aproximadamente 70-80% de acierto).
 
