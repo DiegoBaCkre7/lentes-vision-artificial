@@ -22,7 +22,7 @@ Al presionar el botón del armazón (que funciona como clic derecho del mouse), 
 2. **ORB (OpenCV):** compara los puntos clave de la imagen contra una imagen de referencia del billete (3000 características, filtro de razón de Lowe de 0.75). Con **más de 40 coincidencias** se considera válido.
 3. **Haar Cascade (`cascade.xml`):** confirma la forma rectangular del billete.
 
-Si pasa las tres capas, se emite un pitido y el mensaje de voz *"Billete de doscientos detectado"* (síntesis de voz con `pyttsx3`).
+Tras cada captura, el sistema anuncia por voz el resultado de la clasificación con IA (por ejemplo, *"Imagen de billete falsa"* o *"Billete didáctico"*). Si además pasa las capas 2 y 3, emite un pitido y confirma *"Billete de doscientos detectado"* (síntesis de voz con `pyttsx3`).
 
 ---
 
