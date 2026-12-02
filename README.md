@@ -4,7 +4,7 @@
 
 Prototipo de asistencia para personas con discapacidad visual que identifica billetes mexicanos de **$200 MXN** mediante visión artificial y avisa el resultado por voz.
 
-![Vista general del prototipo](Imagenes/foto-lentes-armados.jpg)
+![Vista general del prototipo](imagenes/foto-lentes-armados.jpg)
 
 ---
 
@@ -48,7 +48,7 @@ Si pasa las tres capas, se emite un pitido y el mensaje de voz *"Billete de dosc
 
 | Modelado CAD en SolidWorks | Prototipo físico (PLA) |
 | --- | --- |
-| ![Render CAD](Imagenes/render-solidworks.jpg) | ![Prototipo PLA](Imagenes/prototipo-fisico.jpg) | 
+| ![Render CAD](imagenes/render-solidworks.jpg) | ![Prototipo PLA](imagenes/prototipo-fisico.jpg) | 
 
 ---
 
@@ -81,7 +81,7 @@ Proyecto final de 8.º semestre de Ingeniería Mecatrónica (ITSPR), desarrollad
 │   ├── cascade.xml         # Capa 3: Haar Cascade
 │   └── referencia_200.jpg  # Imagen de referencia del billete
 ├── cad/                    # Piezas y ensambles de SolidWorks
-├── images/                 # Imágenes del README
+├── imagenes/                 # Imágenes del README
 └── requirements.txt
 ```
 
