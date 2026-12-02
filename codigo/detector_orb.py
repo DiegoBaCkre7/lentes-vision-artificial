@@ -1,7 +1,11 @@
 import cv2
+import os
 
 # Cargar la imagen de referencia del billete en escala de grises
-imagen_ref = cv2.imread("referencia_200.jpg", 0)
+ruta_ref = os.path.join(os.path.dirname(__file__), "referencia_200.jpg")
+imagen_ref = cv2.imread(ruta_ref, 0)
+if imagen_ref is None:
+    raise FileNotFoundError(f"No se encontró la imagen de referencia: {ruta_ref}")
 
 # Inicializar el detector ORB con un máximo de 3000 características
 orb = cv2.ORB_create(3000)
