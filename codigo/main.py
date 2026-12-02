@@ -14,7 +14,7 @@ else:
     def pitido():
         print("\a", end="", flush=True)
 
-from obr_entrenado import analizar_billete  
+from clasificador_ia import analizar_billete  
 from detector_orb import verificar_billete  
 
 # VOZ
