@@ -122,6 +122,7 @@ python codigo/main.py
 - Solo reconoce el billete de $200 MXN.
 - Requiere internet y una clave de API con saldo para la capa de clasificación.
 - Probado en Windows; en otros sistemas el pitido usa la campana de la terminal.
+- - En macOS, `pynput` necesita permiso de accesibilidad (Ajustes del Sistema → Privacidad y seguridad → Accesibilidad) para detectar el clic del mouse. En Linux, `pyttsx3` requiere tener instalado `espeak`.
 - El rendimiento depende de la iluminación y del ángulo del billete.
 
 ---
