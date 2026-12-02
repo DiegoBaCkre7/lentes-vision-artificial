@@ -2,9 +2,7 @@ from openai import OpenAI
 import base64
 import cv2
 
-client = OpenAI(
-    api_key="TU_CLAVE_AQUI"
-)
+client = OpenAI() #lee la clave de la variable de entorno OPENAI_API_KEY
 
 def analizar_billete(imagen):
 
