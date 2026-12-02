@@ -1,0 +1,4 @@
+opencv-python
+pynput
+pyttsx3
+openai
