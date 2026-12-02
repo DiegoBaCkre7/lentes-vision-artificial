@@ -34,4 +34,4 @@ def verificar_billete(frame):
             buenos.append(m)
             
     # Retornar True si el número de coincidencias supera el umbral de confianza
-    return len(buenos) > 60
+    return len(buenos) > 40
