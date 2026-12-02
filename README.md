@@ -81,6 +81,8 @@ Proyecto final de 8.º semestre de Ingeniería Mecatrónica (ITSPR), desarrollad
 │   ├── cascade.xml         # Capa 3: Haar Cascade
 │   └── referencia_200.jpg  # Imagen de referencia del billete
 ├── cad/                    # Piezas y ensambles de SolidWorks
+├── dataset/
+│   └── positivas/          # ~50 imágenes usadas para entrenar el Haar Cascade
 ├── Imagenes/                 # Imágenes del README
 └── requirements.txt
 ```
