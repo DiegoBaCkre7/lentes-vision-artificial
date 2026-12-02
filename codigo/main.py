@@ -70,7 +70,7 @@ def proceso():
 
         print("BILLETE CONFIRMADO")
 
-        winsound.Beep(1500, 400)
+        pitido()
 
         threading.Thread(
             target=hablar,
