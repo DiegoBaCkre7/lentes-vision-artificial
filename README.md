@@ -43,6 +43,14 @@ El proyecto se divide en tres etapas principales de ingeniería:
 
 ---
 
+### 📊 Resultados
+
+- **Primer enfoque (solo Haar Cascade):** requería miles de imágenes positivas y negativas para entrenarse y generaba falsos positivos, detectando objetos del entorno como si fueran billetes.
+- **Enfoque final (Haar Cascade + ORB):** Haar Cascade detecta la forma rectangular del billete y, si pasa ese filtro, ORB compara la imagen contra una imagen de referencia. Con **40 coincidencias** o más se confirma que es un billete de $200 MXN.
+- **Efectividad en pruebas:** de 10 detecciones, solo 2 o 3 fallaban (aproximadamente 70-80% de acierto).
+
+---
+
 ### 🚀 Cómo ejecutar el código
 
 1. Clona este repositorio:
