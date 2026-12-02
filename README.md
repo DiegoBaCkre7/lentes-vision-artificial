@@ -51,6 +51,26 @@ El proyecto se divide en tres etapas principales de ingeniería:
 
 ---
 
+### 🔧 Hardware utilizado
+
+- **Cámara:** Logitech C920 HD Pro (webcam USB)
+- **Procesamiento:** MacBook Pro de 16 pulgadas (2019)
+- **Salida de audio:** bocina integrada de la laptop
+- **Alimentación:** conexión USB a la computadora
+
+---
+
+### 👥 Equipo y mi aportación
+
+Proyecto final de 8.º semestre de Ingeniería Mecatrónica (ITSPR), desarrollado en equipo de 5 personas:
+
+- **Programación en Python y diseño CAD (2 integrantes):** desarrollo del sistema de visión artificial y modelado de la montura. **Yo participé en ambas partes.** El diseño comenzó en Fusion 360 y se concluyó en SolidWorks por requerimiento del profesor.
+- **Ensamblado del prototipo (1 integrante).**
+- **Documentación e investigación (2 integrantes).**
+- **Todo el equipo** participó en las pruebas y en la recolección de imágenes de referencia para el Haar Cascade.
+
+---
+
 ### 🚀 Cómo ejecutar el código
 
 1. Clona este repositorio:
