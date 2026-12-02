@@ -1,78 +1,131 @@
-# 👓 Lentes Inteligentes de Asistencia Visual (Detección de Billetes)
+# 👓 Lentes inteligentes de asistencia visual (detección de billetes)
 
-Prototipo funcional de asistencia diseñado para personas con discapacidad visual, capaz de identificar billetes mexicanos de **$200 MXN** en tiempo real mediante visión artificial y emitir una alerta auditiva por voz.
+> **English summary:** Assistive smart-glasses prototype for visually impaired people that identifies Mexican $200 MXN banknotes in real time. It combines a multimodal AI classifier (OpenAI API), ORB feature matching and a Haar Cascade, and announces the result by voice. Team project (5 people); I contributed to the Python vision software and the CAD design.
 
-![Vista general del prototipo](Imagenes/foto-lentes-armados.jpg)
+Prototipo de asistencia para personas con discapacidad visual que identifica billetes mexicanos de **$200 MXN** mediante visión artificial y avisa el resultado por voz.
 
----
-
-### 🎯 Problema y Solución
-Las personas con debilidad visual enfrentan dificultades cotidianas para identificar la denominación del papel moneda de forma autónoma y segura. Este proyecto integra una cámara embebida en una montura ergonómica impresa en 3D que procesa el entorno en tiempo real y confirma verbalmente la denominación detectada.
+![Vista general del prototipo](images/foto-lentes-armados.jpg)
 
 ---
 
-### ⚙️ Arquitectura del Sistema
+## 🎯 Problema y solución
 
-El proyecto se divide en tres etapas principales de ingeniería:
-
-1. **Diseño Mecánico y Manufactura (CAD / 3D Printing):**
-   * Montura modelada desde cero en **SolidWorks**, optimizada para alojar el módulo de cámara y distribuir el peso cómodamente.
-   * Fabricada mediante impresión 3D FDM utilizando filamento **PLA** (seleccionado como alternativa accesible y ligera frente a resinas SLA).
-2. **Procesamiento de Visión Artificial (Python + OpenCV):**
-   * Captura de video en tiempo real y preprocesamiento de imagen (escala de grises y reducción de ruido).
-   * Detección inicial de regiones de interés mediante **Haar Cascades**.
-   * Extracción y comparación de puntos clave (*feature matching*) utilizando el algoritmo **ORB (Oriented FAST and Rotated BRIEF)** para validar patrones únicos del billete de $200 MXN y evitar falsos positivos.
-3. **Retroalimentación Auditiva (Text-to-Speech):**
-   * Al superar el umbral de coincidencia, el sistema dispara una salida de audio indicando la denominación al usuario sin requerir pantallas.
+Las personas con debilidad visual tienen dificultades para identificar de forma autónoma y segura la denominación del papel moneda. Este proyecto integra una cámara en una montura impresa en 3D. Al presionar un botón en el armazón, el sistema captura la imagen, verifica si es un billete real de $200 y lo anuncia por voz.
 
 ---
 
-### 🛠️ Tecnologías Utilizadas
+## ⚙️ Cómo funciona
 
-* **Software y Visión:** Python 3, OpenCV (`cv2`), NumPy, librería de síntesis de voz (`pyttsx3` / `gTTS`).
-* **Algoritmos:** Haar Feature-based Cascade Classifiers, ORB Keypoint Detector & Descriptor.
-* **Diseño y Fabricación:** SolidWorks, Impresión 3D (PLA).
+Al presionar el botón del armazón (que funciona como clic derecho del mouse), el sistema captura un fotograma y lo valida en tres capas:
 
----
+1. **Clasificación con IA (OpenAI API, `gpt-4.1-mini`):** distingue entre billete de $200, foto de billete, hoja de papel, billete de juguete y otro objeto.
+2. **ORB (OpenCV):** compara los puntos clave de la imagen contra una imagen de referencia del billete (3000 características, filtro de razón de Lowe de 0.75). Con **más de 40 coincidencias** se considera válido.
+3. **Haar Cascade (`cascade.xml`):** confirma la forma rectangular del billete.
 
-### 📸 Evidencia y Resultados
-
-| Modelado CAD en SolidWorks | Prototipo Físico (PLA) |
-| :---: | :---: | 
-| ![Render CAD](Imagenes/render-solidworks.jpg) | ![Prototipo PLA](Imagenes/prototipo-fisico.jpg) | 
+Si pasa las tres capas, se emite un pitido y el mensaje de voz *"Billete de doscientos detectado"* (síntesis de voz con `pyttsx3`).
 
 ---
 
-### 📊 Resultados
+## 🛠️ Tecnologías
+
+- **Software:** Python 3, OpenCV, pynput, pyttsx3, OpenAI API
+- **Algoritmos:** Haar Cascade, ORB (Oriented FAST and Rotated BRIEF), BFMatcher con knnMatch
+- **Diseño y fabricación:** SolidWorks (se inició en Fusion 360), impresión 3D FDM en PLA
+
+---
+
+## 🔧 Hardware
+
+- **Cámara:** Logitech C920 HD Pro (USB)
+- **Procesamiento:** MacBook Pro 16" (2019) con Windows
+- **Audio:** bocina integrada de la laptop
+- **Alimentación:** conexión USB a la computadora
+- **Control:** botón en el armazón que simula el clic derecho
+
+---
+
+## 📸 Evidencia
+
+| Modelado CAD en SolidWorks | Prototipo físico (PLA) |
+| --- | --- |
+| ![Render CAD](images/render-solidworks.png) | ![Prototipo PLA](images/prototipo-fisico.jpg) |
+
+---
+
+## 📊 Resultados
 
 - **Primer enfoque (solo Haar Cascade):** requería miles de imágenes positivas y negativas para entrenarse y generaba falsos positivos, detectando objetos del entorno como si fueran billetes.
-- **Enfoque final (Haar Cascade + ORB):** Haar Cascade detecta la forma rectangular del billete y, si pasa ese filtro, ORB compara la imagen contra una imagen de referencia. Con **40 coincidencias** o más se confirma que es un billete de $200 MXN.
+- **Enfoque final (clasificador IA + ORB + Haar Cascade):** ORB compara contra una imagen de referencia y las capas se validan en cadena, lo que redujo mucho los falsos positivos.
 - **Efectividad en pruebas:** de 10 detecciones, solo 2 o 3 fallaban (aproximadamente 70-80% de acierto).
 
 ---
 
-### 🔧 Hardware utilizado
+## 👥 Equipo y mi aportación
 
-- **Cámara:** Logitech C920 HD Pro (webcam USB)
-- **Procesamiento:** MacBook Pro de 16 pulgadas (2019)
-- **Salida de audio:** bocina integrada de la laptop
-- **Alimentación:** conexión USB a la computadora
+Proyecto final de 8.º semestre de Ingeniería Mecatrónica (ITSPR), desarrollado por un equipo de 5 personas:
 
----
-
-### 👥 Equipo y mi aportación
-
-Proyecto final de 8.º semestre de Ingeniería Mecatrónica (ITSPR), desarrollado en equipo de 5 personas:
-
-- **Programación en Python y diseño CAD (2 integrantes):** desarrollo del sistema de visión artificial y modelado de la montura. **Yo participé en ambas partes.** El diseño comenzó en Fusion 360 y se concluyó en SolidWorks por requerimiento del profesor.
-- **Ensamblado del prototipo (1 integrante).**
-- **Documentación e investigación (2 integrantes).**
-- **Todo el equipo** participó en las pruebas y en la recolección de imágenes de referencia para el Haar Cascade.
+- **Programación en Python y diseño CAD (2 integrantes):** yo participé en ambas partes.
+- **Ensamblado del prototipo:** 1 integrante.
+- **Documentación e investigación:** 2 integrantes.
+- **Todo el equipo** participó en las pruebas y en la recolección de imágenes de referencia.
 
 ---
 
-### 🚀 Cómo ejecutar el código
+## 📁 Estructura del repositorio
 
-1. Clona este repositorio:
-   ```bash
-   git clone [https://github.com/TU-USUARIO/assistive-smart-glasses-opencv.git](https://github.com/TU-USUARIO/assistive-smart-glasses-opencv.git)
+```
+├── codigo/
+│   ├── main.py             # Programa principal
+│   ├── clasificador_ia.py  # Capa 1: clasificación con OpenAI
+│   ├── detector_orb.py     # Capa 2: validación con ORB
+│   ├── cascade.xml         # Capa 3: Haar Cascade
+│   └── referencia_200.jpg  # Imagen de referencia del billete
+├── cad/                    # Piezas y ensambles de SolidWorks
+├── images/                 # Imágenes del README
+└── requirements.txt
+```
+
+---
+
+## 🚀 Instalación y uso
+
+1. Clona el repositorio e instala las dependencias:
+
+```bash
+git clone https://github.com/DiegoBaCkre7/lentes-vision-artificial.git
+cd lentes-vision-artificial
+pip install -r requirements.txt
+```
+
+2. Define tu clave de OpenAI como variable de entorno:
+
+```bash
+# Windows (PowerShell)
+setx OPENAI_API_KEY "tu_clave"
+
+# macOS / Linux
+export OPENAI_API_KEY="tu_clave"
+```
+
+3. Conecta una webcam y ejecuta:
+
+```bash
+python codigo/main.py
+```
+
+**Uso:** presiona el **clic derecho del mouse** (o el botón del prototipo) para capturar y analizar. Presiona **`q`** en la ventana de la cámara para salir.
+
+---
+
+## ⚠️ Limitaciones
+
+- Solo reconoce el billete de $200 MXN.
+- Requiere internet y una clave de API con saldo para la capa de clasificación.
+- Probado en Windows; en otros sistemas el pitido usa la campana de la terminal.
+- El rendimiento depende de la iluminación y del ángulo del billete.
+
+---
+
+## 👤 Autor
+
+**Diego Bacre Cagnant**, Ingeniería Mecatrónica, Instituto Tecnológico Superior de Poza Rica.
